@@ -33,7 +33,7 @@ flowchart TD
     QML --> FILTER
 
     IBM -->|QPU Available: 202 Accepted| STORE["In-Memory AsyncJobStore (TTL Cache)"]
-    IBM -->|Credentials Missing / Unreachable| FALLBACK["Local Aer Statevector Fallback (200 OK)"]
+    IBM -->|Credentials Missing / Unreachable| FALLBACK["Local Aer MPS Fallback (200 OK)"]
     FALLBACK --> FILTER
 
     STORE -->|Job DONE: Pauli-Z Expectation Values| HEAD["PyTorch Linear Classification Head"]
@@ -56,19 +56,23 @@ flowchart TD
 ### 1. Backend Setup (`/backend`)
 
 1. **Install Python dependencies** from the repository root:
+
    ```bash
    pip install -r requirements.txt
    ```
 
 2. **Configure IBM Quantum credentials** in `backend/.env` (copy from `backend/.env.example`):
-   ```env
+
+   ```ini
    IBM_QUANTUM_API_KEY=your_ibm_quantum_api_key
    IBM_QUANTUM_CRN=your_ibm_quantum_instance_crn
    IBM_QUANTUM_CHANNEL=ibm_quantum_platform
    ```
+
    > **Security Note:** Never commit `.env` files or real credentials. `.env` is ignored in `.gitignore`.
 
 3. *(Optional)* Regenerate dataset and retrain models:
+
    ```bash
    python -m backend.app.data.dataset_generator
    python -m backend.app.models.classical_engine
@@ -76,24 +80,30 @@ flowchart TD
    ```
 
 4. **Start the FastAPI server** on `http://localhost:8000`:
+
    ```bash
    uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
    ```
+
    *(Or from inside `/backend`: `uvicorn app.main:app --host 0.0.0.0 --port 8000` with `PYTHONPATH` pointing to the repository root.)*
 
 ### 2. Frontend Setup (`/frontend`)
 
 1. **Install Node dependencies** and configure `/frontend/.env.local`:
+
    ```bash
    cd frontend
    npm install
    ```
+
    Ensure `frontend/.env.local` contains:
-   ```env
+
+   ```ini
    NEXT_PUBLIC_API_URL=http://localhost:8000
    ```
 
 2. **Start the Next.js development server** on `http://localhost:3000`:
+
    ```bash
    npm run dev
    ```
@@ -118,17 +128,17 @@ flowchart TD
 Because the backend uses PyTorch, Qiskit v2, and a 50-qubit Aer MPS simulator, it exceeds standard 250 MB–512 MB serverless/free-PaaS limits. The recommended free production architecture pairs:
 
 1. **Backend on Hugging Face Spaces (Free Docker Space — 16 GB RAM / 2 vCPU)**
-   - Create a new **Docker** Space at `https://huggingface.co/new-space` (choose `Blank` Docker template, `CPU Basic` free tier).
+   - Create a new **Docker** Space at <https://huggingface.co/new-space> (choose `Blank` Docker template, `CPU Basic` free tier).
    - Push this repository (the root `Dockerfile` and `.dockerignore` automatically serve FastAPI on port `7860` and exclude `backend/.env`).
    - Under **Settings → Variables and secrets**, add:
      - `IBM_QUANTUM_API_KEY` *(Secret)*
      - `IBM_QUANTUM_CRN` *(Secret)*
      - `IBM_QUANTUM_CHANNEL=ibm_quantum_platform` *(Variable)*
-     - `CORS_ORIGINS=https://your-app.vercel.app` *(optional; `*.vercel.app` is also allowed by default via `CORS_ORIGIN_REGEX`)*
+     - `CORS_ORIGINS=https://your-app.vercel.app` *(Variable — set to your live Vercel domain)*
    - Verify your backend URL: `https://<your-username>-<your-space>.hf.space/health`.
 
 2. **Frontend on Vercel (Free Hobby Tier)**
-   - Import the repository at `https://vercel.com/new`.
+   - Import the repository at <https://vercel.com/new>.
    - Set **Root Directory** to `frontend` (Next.js App Router is auto-detected).
    - Add Environment Variable:
      - `NEXT_PUBLIC_API_URL=https://<your-username>-<your-space>.hf.space`
@@ -139,11 +149,13 @@ Because the backend uses PyTorch, Qiskit v2, and a 50-qubit Aer MPS simulator, i
 ## Testing & Verification Commands
 
 ### Backend Unit & Integration Tests (`pytest`)
+
 ```bash
 pytest backend/tests -v
 ```
 
 ### Frontend Production Build (`next build`)
+
 ```bash
 cd frontend
 npm run build
