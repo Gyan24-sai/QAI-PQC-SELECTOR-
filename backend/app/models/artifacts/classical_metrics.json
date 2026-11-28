@@ -1,0 +1,32 @@
+{
+  "train_samples": 4000,
+  "test_samples": 1000,
+  "classes": [
+    "ML-DSA-44",
+    "ML-DSA-65",
+    "ML-DSA-87",
+    "ML-KEM-1024",
+    "ML-KEM-512",
+    "ML-KEM-768",
+    "SLH-DSA-SHA2-128f",
+    "SLH-DSA-SHA2-128s",
+    "SLH-DSA-SHA2-256s",
+    "X25519MLKEM768"
+  ],
+  "models": {
+    "xgboost": {
+      "accuracy": 0.982,
+      "macro_f1": 0.9189,
+      "single_inference_ms": 4.4356,
+      "batch_inference_ms": 9.1306,
+      "batch_size": 1000.0
+    },
+    "random_forest": {
+      "accuracy": 0.986,
+      "macro_f1": 0.944,
+      "single_inference_ms": 47.3269,
+      "batch_inference_ms": 62.4433,
+      "batch_size": 1000.0
+    }
+  }
+}

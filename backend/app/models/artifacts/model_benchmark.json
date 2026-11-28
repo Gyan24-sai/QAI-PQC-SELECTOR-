@@ -1,0 +1,62 @@
+{
+  "evaluation_split": {
+    "test_samples": 1000,
+    "qml_train_subset_samples": 600,
+    "classical_train_samples": 4000
+  },
+  "classical_xgboost": {
+    "accuracy": 0.982,
+    "macro_f1": 0.9189,
+    "single_inference_ms": 4.4356
+  },
+  "hybrid_qml": {
+    "n_qubits": 50,
+    "reps": 2,
+    "epochs": 7,
+    "training_seconds": 252.99,
+    "initial_loss": 2.3063,
+    "final_loss": 1.3394,
+    "accuracy": 0.465,
+    "macro_f1": 0.3936,
+    "weighted_f1": 0.4923,
+    "single_inference_ms": 209.5978,
+    "batch_inference_ms": 64901.5098
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.3063,
+      "train_accuracy": 0.1114
+    },
+    {
+      "epoch": 2,
+      "train_loss": 2.256,
+      "train_accuracy": 0.2173
+    },
+    {
+      "epoch": 3,
+      "train_loss": 2.2279,
+      "train_accuracy": 0.2423
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.5596,
+      "train_accuracy": 0.5117
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.436,
+      "train_accuracy": 0.5417
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.376,
+      "train_accuracy": 0.56
+    },
+    {
+      "epoch": 7,
+      "train_loss": 1.3394,
+      "train_accuracy": 0.5667
+    }
+  ]
+}

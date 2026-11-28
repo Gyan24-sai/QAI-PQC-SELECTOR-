@@ -1,0 +1,10 @@
+# Never bake secrets or frontend assets into the backend container
+backend/.env
+.env
+.env.*
+frontend/
+.git/
+.pytest_cache/
+**/__pycache__/
+*.pyc
+*.log

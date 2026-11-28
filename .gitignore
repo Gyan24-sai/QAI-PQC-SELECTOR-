@@ -1,0 +1,32 @@
+# Secrets & Environment
+.env
+.env.local
+.env.*.local
+.netlify/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Next.js (frontend)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+
+# Data / Artifacts / Logs
+*.log
+.DS_Store
+Thumbs.db
